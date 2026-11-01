@@ -1,0 +1,31 @@
+[Unit]
+Description=Gluetun VPN Client
+After=network-online.target proxy-network.service
+Requires=proxy-network.service
+
+[Container]
+Image=docker.io/qmcgaw/gluetun:latest
+ContainerName=gluetun
+Network=proxy.network
+
+# Capabilities & device for VPN tunnel
+AddCapability=CAP_NET_ADMIN
+AddDevice=/dev/net/tun
+
+# Load VPN provider credentials from gluetun.env
+EnvironmentFile=%h/SelfHostPodman/gluetun/gluetun.env
+
+# Allow incoming access to qBittorrent Web UI (8085) from proxy.network and Caddy
+Environment=FIREWALL_INPUT_PORTS=8085
+Environment=FIREWALL_OUTBOUND_SUBNETS=10.89.0.0/24
+
+# Optional direct localhost fallback access to qBittorrent Web UI
+PublishPort=127.0.0.1:8085:8085/tcp
+
+# Persistent data volume for Gluetun
+Volume=%h/SelfHostPodman/gluetun/data:/gluetun:Z
+
+AutoUpdate=registry
+
+[Install]
+WantedBy=default.target

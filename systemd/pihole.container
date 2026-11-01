@@ -1,0 +1,43 @@
+[Unit]
+Description=Pi-hole DNS & DHCP Ad Blocker
+After=network-online.target
+
+[Container]
+Image=docker.io/pihole/pihole:latest
+ContainerName=pihole
+
+# Host networking is REQUIRED for DHCP server functionality so that Pi-hole
+# can receive and reply to layer-2/layer-3 broadcast packets (UDP 67/68) on the LAN.
+Network=host
+
+# Capabilities required for DHCP lease management and raw socket operations
+AddCapability=CAP_NET_ADMIN
+AddCapability=CAP_NET_RAW
+
+# Environment Variables
+Environment=TZ=America/Denver
+Environment=FTLCONF_LOCAL_IPV4=0.0.0.0
+
+# In host mode, we change the internal web server port from 80 to 8080
+# to prevent collision with Caddy (which listens on ports 80 and 443).
+# Pi-hole v6 uses FTLCONF_webserver_port; Pi-hole v5 uses WEB_PORT.
+Environment=FTLCONF_webserver_port=8080
+Environment=WEB_PORT=8080
+
+# Web password (Pi-hole v6: FTLCONF_webserver_api_password, Pi-hole v5: WEBPASSWORD)
+# Change here or via: podman exec -it pihole pihole -a -p
+Environment=FTLCONF_webserver_api_password=admin
+Environment=WEBPASSWORD=admin
+
+# Ensure Pi-hole listens on all local interfaces
+Environment=FTLCONF_dns_listeningMode=ALL
+
+# Volumes for persistent configuration and DHCP lease database
+Volume=%h/SelfHostPodman/pihole/etc-pihole:/etc/pihole:Z
+Volume=%h/SelfHostPodman/pihole/etc-dnsmasq.d:/etc/dnsmasq.d:Z
+
+# Auto-update when running 'podman auto-update'
+AutoUpdate=registry
+
+[Install]
+WantedBy=default.target

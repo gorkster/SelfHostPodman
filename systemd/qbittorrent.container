@@ -1,0 +1,27 @@
+[Unit]
+Description=qBittorrent (Secured via Gluetun VPN)
+After=gluetun.service
+Requires=gluetun.service
+
+[Container]
+Image=lscr.io/linuxserver/qbittorrent:latest
+ContainerName=qbittorrent
+
+# Route all network traffic strictly through Gluetun VPN tunnel
+Network=container:gluetun
+
+Environment=PUID=1000
+Environment=PGID=1000
+Environment=TZ=America/Denver
+Environment=WEBUI_PORT=8085
+
+# Persistent application state
+Volume=%h/SelfHostPodman/qbittorrent/config:/config:Z
+
+# Storage share for downloads (update to your NAS mount path, e.g. /mnt/nas/data)
+Volume=%h/SelfHostPodman/data:/data:z
+
+AutoUpdate=registry
+
+[Install]
+WantedBy=default.target

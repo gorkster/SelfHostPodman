@@ -1,0 +1,23 @@
+[Unit]
+Description=Prowlarr Indexer Manager
+After=network-online.target proxy-network.service
+Requires=proxy-network.service
+
+[Container]
+Image=lscr.io/linuxserver/prowlarr:latest
+ContainerName=prowlarr
+Network=proxy.network
+
+Environment=PUID=1000
+Environment=PGID=1000
+Environment=TZ=America/Denver
+
+# Optional direct localhost fallback access
+PublishPort=127.0.0.1:9696:9696/tcp
+
+Volume=%h/SelfHostPodman/prowlarr/config:/config:Z
+
+AutoUpdate=registry
+
+[Install]
+WantedBy=default.target

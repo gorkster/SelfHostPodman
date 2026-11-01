@@ -1,0 +1,27 @@
+[Unit]
+Description=Sonarr TV Series Manager
+After=network-online.target proxy-network.service
+Requires=proxy-network.service
+
+[Container]
+Image=lscr.io/linuxserver/sonarr:latest
+ContainerName=sonarr
+Network=proxy.network
+
+Environment=PUID=1000
+Environment=PGID=1000
+Environment=TZ=America/Denver
+
+# Optional direct localhost fallback access
+PublishPort=127.0.0.1:8989:8989/tcp
+
+# Persistent application state
+Volume=%h/SelfHostPodman/sonarr/config:/config:Z
+
+# Storage share for media and downloads
+Volume=%h/SelfHostPodman/data:/data:z
+
+AutoUpdate=registry
+
+[Install]
+WantedBy=default.target

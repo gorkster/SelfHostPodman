@@ -1,0 +1,27 @@
+[Unit]
+Description=Caddy Reverse Proxy
+After=network-online.target proxy-network.service
+Requires=proxy-network.service
+
+[Container]
+Image=docker.io/library/caddy:latest
+ContainerName=caddy
+Network=proxy.network
+
+# Publish HTTP and HTTPS to host
+PublishPort=80:80
+PublishPort=443:443
+PublishPort=443:443/udp
+
+# Add host-gateway so Caddy can reach host services (Pi-hole on 8080, Home Assistant on 8123)
+AddHost=host.containers.internal:host-gateway
+
+# Configuration and TLS certificate volumes
+Volume=%h/SelfHostPodman/caddy/Caddyfile:/etc/caddy/Caddyfile:ro,Z
+Volume=%h/SelfHostPodman/caddy/data:/data:Z
+Volume=%h/SelfHostPodman/caddy/config:/config:Z
+
+AutoUpdate=registry
+
+[Install]
+WantedBy=default.target

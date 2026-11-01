@@ -1,0 +1,18 @@
+# Example configuration.yaml for Home Assistant behind Caddy reverse proxy
+# Path on host: ~/SelfHostPodman/homeassistant/config/configuration.yaml
+
+default_config:
+
+# HTTP Configuration for Reverse Proxy
+http:
+  # Instructs Home Assistant to trust X-Forwarded-For headers from our reverse proxy
+  use_x_forwarded_for: true
+  trusted_proxies:
+    # Localhost loopback
+    - 127.0.0.1
+    - ::1
+    # Standard Podman container network subnets
+    - 10.88.0.0/16
+    - 10.89.0.0/16
+    # Gateway IP used by Caddy when forwarding via host.containers.internal
+    # If in doubt, check Home Assistant's logs for untrusted proxy warnings.

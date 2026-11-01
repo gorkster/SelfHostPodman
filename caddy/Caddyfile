@@ -1,0 +1,63 @@
+# Caddyfile for SelfHostPodman
+# ==============================================================================
+# Caddy handles HTTPS, WebSockets, and HTTP/2 + HTTP/3.
+#
+# Domains below use '.home.arpa' with Caddy's internal CA ('tls internal').
+# If using a public domain with Let's Encrypt, replace '*.home.arpa' with your domain.
+# ==============================================================================
+
+# Global options
+{
+    # Optional email for Let's Encrypt / ZeroSSL if using a public domain:
+    # email your-email@example.com
+}
+
+# ------------------------------------------------------------------------------
+# Core Infrastructure
+# ------------------------------------------------------------------------------
+
+# Pi-hole Web Admin (running in host-network mode on port 8080)
+pihole.home.arpa {
+    tls internal
+    reverse_proxy host.containers.internal:8080
+}
+
+# Home Assistant (running in host-network mode on port 8123 for mDNS discovery)
+ha.home.arpa {
+    tls internal
+    reverse_proxy host.containers.internal:8123
+}
+
+# ------------------------------------------------------------------------------
+# Media & Download Stack (Running on proxy.network)
+# ------------------------------------------------------------------------------
+
+# qBittorrent (routed through Gluetun VPN container)
+qbit.home.arpa {
+    tls internal
+    reverse_proxy gluetun:8085
+}
+
+# Prowlarr (Indexer Manager)
+prowlarr.home.arpa {
+    tls internal
+    reverse_proxy prowlarr:9696
+}
+
+# Radarr (Movie Manager)
+radarr.home.arpa {
+    tls internal
+    reverse_proxy radarr:7878
+}
+
+# Sonarr (TV Series Manager)
+sonarr.home.arpa {
+    tls internal
+    reverse_proxy sonarr:8989
+}
+
+# Bazarr (Subtitle Manager)
+bazarr.home.arpa {
+    tls internal
+    reverse_proxy bazarr:6767
+}

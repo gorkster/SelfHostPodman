@@ -1,0 +1,21 @@
+[Unit]
+Description=Home Assistant Core
+After=network-online.target
+
+[Container]
+Image=ghcr.io/home-assistant/home-assistant:stable
+ContainerName=homeassistant
+
+# Host networking is strongly recommended for Home Assistant so that mDNS, SSDP,
+# HomeKit, Matter/Thread, and local IoT device discovery work seamlessly.
+Network=host
+
+Environment=TZ=America/Denver
+
+# Volume for configuration files
+Volume=%h/SelfHostPodman/homeassistant/config:/config:Z
+
+AutoUpdate=registry
+
+[Install]
+WantedBy=default.target
