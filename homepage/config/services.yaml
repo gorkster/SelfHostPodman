@@ -1,7 +1,7 @@
 - Core Infrastructure:
     - Pi-hole:
         icon: pi-hole.png
-        href: https://pihole.lab.gorkster.net
+        href: https://pihole.lab.gorkster.net/admin
         description: DNS Sinkhole & DHCP Server
         ping: host.containers.internal:8080
         # To enable live statistics widget, add your web password/app key:

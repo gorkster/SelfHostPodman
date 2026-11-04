@@ -28,6 +28,7 @@ home.lab.gorkster.net {
 
 # Pi-hole Web Admin
 pihole.lab.gorkster.net {
+    redir / /admin/ 308
     reverse_proxy host.containers.internal:8080
 }
 
