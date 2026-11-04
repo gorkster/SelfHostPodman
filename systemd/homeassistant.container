@@ -10,6 +10,10 @@ ContainerName=homeassistant
 # HomeKit, Matter/Thread, and local IoT device discovery work seamlessly.
 Network=host
 
+# Network capabilities for Bluetooth management & DHCP discovery
+AddCapability=CAP_NET_ADMIN
+AddCapability=CAP_NET_RAW
+
 Environment=TZ=America/Denver
 
 # Volume for configuration files

@@ -1,0 +1,75 @@
+- Core Infrastructure:
+    - Pi-hole:
+        icon: pi-hole.png
+        href: https://pihole.lab.gorkster.net
+        description: DNS Sinkhole & DHCP Server
+        ping: host.containers.internal:8080
+        # To enable live statistics widget, add your web password/app key:
+        # widget:
+        #   type: pihole
+        #   url: http://host.containers.internal:8080
+        #   key: your_pihole_api_key
+
+    - Home Assistant:
+        icon: home-assistant.png
+        href: https://ha.lab.gorkster.net
+        description: Smart Home Automation
+        ping: host.containers.internal:8123
+        # To enable live entity status widget:
+        # widget:
+        #   type: homeassistant
+        #   url: http://host.containers.internal:8123
+        #   key: your_long_lived_access_token
+
+- Downloads & Automation:
+    - qBittorrent:
+        icon: qbittorrent.png
+        href: https://qbit.lab.gorkster.net
+        description: Torrent Client (via Gluetun VPN)
+        ping: gluetun:8085
+        # To enable live speed & active download widget:
+        # widget:
+        #   type: qbittorrent
+        #   url: http://gluetun:8085
+        #   username: admin
+        #   password: your_password
+
+    - Prowlarr:
+        icon: prowlarr.png
+        href: https://prowlarr.lab.gorkster.net
+        description: Torrent & Usenet Indexer Manager
+        ping: prowlarr:9696
+        # To enable live indexer status widget:
+        # widget:
+        #   type: prowlarr
+        #   url: http://prowlarr:9696
+        #   key: your_prowlarr_api_key
+
+- Media Management:
+    - Radarr:
+        icon: radarr.png
+        href: https://radarr.lab.gorkster.net
+        description: Movie Collection Manager
+        ping: radarr:7878
+        # To enable upcoming releases widget:
+        # widget:
+        #   type: radarr
+        #   url: http://radarr:7878
+        #   key: your_radarr_api_key
+
+    - Sonarr:
+        icon: sonarr.png
+        href: https://sonarr.lab.gorkster.net
+        description: TV Series Manager
+        ping: sonarr:8989
+        # To enable upcoming episodes widget:
+        # widget:
+        #   type: sonarr
+        #   url: http://sonarr:8989
+        #   key: your_sonarr_api_key
+
+    - Bazarr:
+        icon: bazarr.png
+        href: https://bazarr.lab.gorkster.net
+        description: Subtitle Manager
+        ping: bazarr:6767

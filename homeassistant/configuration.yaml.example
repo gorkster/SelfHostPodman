@@ -14,5 +14,7 @@ http:
     # Standard Podman container network subnets
     - 10.88.0.0/16
     - 10.89.0.0/16
-    # Gateway IP used by Caddy when forwarding via host.containers.internal
-    # If in doubt, check Home Assistant's logs for untrusted proxy warnings.
+    # Host LAN subnets (when Caddy forwards via host-gateway/host.containers.internal)
+    - 192.168.0.0/16
+    - 172.16.0.0/12
+    - 10.0.0.0/8

@@ -1,10 +1,11 @@
 [Unit]
-Description=Caddy Reverse Proxy
+Description=Caddy Reverse Proxy (with Porkbun DNS)
 After=network-online.target proxy-network.service
 Requires=proxy-network.service
 
 [Container]
-Image=docker.io/library/caddy:latest
+# Built automatically via caddy-porkbun.build
+Image=caddy-porkbun.build
 ContainerName=caddy
 Network=proxy.network
 
@@ -16,12 +17,13 @@ PublishPort=443:443/udp
 # Add host-gateway so Caddy can reach host services (Pi-hole on 8080, Home Assistant on 8123)
 AddHost=host.containers.internal:host-gateway
 
+# Load Porkbun API credentials
+EnvironmentFile=%h/SelfHostPodman/caddy/porkbun.env
+
 # Configuration and TLS certificate volumes
 Volume=%h/SelfHostPodman/caddy/Caddyfile:/etc/caddy/Caddyfile:ro,Z
 Volume=%h/SelfHostPodman/caddy/data:/data:Z
 Volume=%h/SelfHostPodman/caddy/config:/config:Z
-
-AutoUpdate=registry
 
 [Install]
 WantedBy=default.target

@@ -4,6 +4,7 @@ A rootless, systemd-managed infrastructure using **Podman Quadlets** for:
 - **Pi-hole**: DNS sinkhole, ad blocker, and **LAN DHCP server** (migrated from bare-metal)
 - **Home Assistant**: Smart home automation platform
 - **Caddy**: Modern reverse proxy with automatic HTTPS and WebSocket support
+- **Homepage**: Unified, modern application portal and live monitoring dashboard
 - **Gluetun**: High-performance VPN client with built-in killswitch
 - **qBittorrent**: Torrent download client strictly routed through Gluetun VPN
 - **Arr Stack**: **Prowlarr**, **Radarr**, **Sonarr**, and **Bazarr**
@@ -116,13 +117,14 @@ If you mounted your NAS to `/mnt/nas/data`, you can either:
 ### Caddy Reverse Proxy Domains (via `Caddyfile`)
 | Service | Domain | Target |
 | :--- | :--- | :--- |
-| **Pi-hole Web** | `https://pihole.home.arpa` | `host.containers.internal:8080` |
-| **Home Assistant** | `https://ha.home.arpa` | `host.containers.internal:8123` |
-| **qBittorrent** | `https://qbit.home.arpa` | `gluetun:8085` |
-| **Prowlarr** | `https://prowlarr.home.arpa` | `prowlarr:9696` |
-| **Radarr** | `https://radarr.home.arpa` | `radarr:7878` |
-| **Sonarr** | `https://sonarr.home.arpa` | `sonarr:8989` |
-| **Bazarr** | `https://bazarr.home.arpa` | `bazarr:6767` |
+| **Homepage Portal** | `https://home.lab.gorkster.net` | `homepage:3000` |
+| **Pi-hole Web** | `https://pihole.lab.gorkster.net` | `host.containers.internal:8080` |
+| **Home Assistant** | `https://ha.lab.gorkster.net` | `host.containers.internal:8123` |
+| **qBittorrent** | `https://qbit.lab.gorkster.net` | `gluetun:8085` |
+| **Prowlarr** | `https://prowlarr.lab.gorkster.net` | `prowlarr:9696` |
+| **Radarr** | `https://radarr.lab.gorkster.net` | `radarr:7878` |
+| **Sonarr** | `https://sonarr.lab.gorkster.net` | `sonarr:8989` |
+| **Bazarr** | `https://bazarr.lab.gorkster.net` | `bazarr:6767` |
 
 ### Inter-Service Communication within `proxy.network`
 When linking services together in their respective web UIs:
@@ -154,13 +156,20 @@ nano ~/SelfHostPodman/gluetun/gluetun.env
 
 ### Step 3: Install Quadlets
 ```bash
+# Install user-level Quadlets (Caddy, Home Assistant, Homepage, Arr apps)
 ~/SelfHostPodman/scripts/03-install-quadlets.sh
+
+# Install Pi-hole as a system Quadlet (Required for DHCP ARP-cache injection)
+sudo cp ~/SelfHostPodman/systemd/pihole.container /etc/containers/systemd/pihole.container
+sudo sed -i "s|%h|${HOME}|g" /etc/containers/systemd/pihole.container
+sudo systemctl daemon-reload
+sudo systemctl enable --now pihole.service
 ```
 
 ### Step 4: Start Services
 ```bash
-# Start network and core services
-systemctl --user start proxy-network.service caddy.service pihole.service homeassistant.service
+# Start user network and core services
+systemctl --user start proxy-network.service caddy.service homepage.service homeassistant.service
 
 # Start VPN and Arr stack
 systemctl --user start gluetun.service qbittorrent.service prowlarr.service radarr.service sonarr.service bazarr.service

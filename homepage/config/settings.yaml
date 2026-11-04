@@ -1,0 +1,16 @@
+title: ThinkCentre Homelab
+theme: dark
+color: slate
+layout:
+  Core Infrastructure:
+    style: row
+    columns: 2
+  Downloads & Automation:
+    style: row
+    columns: 2
+  Media Management:
+    style: row
+    columns: 3
+headerStyle: clean
+favicon: https://gethomepage.dev/img/favicon.ico
+useEqualHeights: true

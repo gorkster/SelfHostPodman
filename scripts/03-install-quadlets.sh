@@ -13,6 +13,7 @@ mkdir -p "${BASE_DIR}/caddy/config"
 mkdir -p "${BASE_DIR}/pihole/etc-pihole"
 mkdir -p "${BASE_DIR}/pihole/etc-dnsmasq.d"
 mkdir -p "${BASE_DIR}/homeassistant/config"
+mkdir -p "${BASE_DIR}/homepage/config"
 
 # Arr stack persistent directories
 mkdir -p "${BASE_DIR}/gluetun/data"
@@ -28,10 +29,15 @@ mkdir -p "${BASE_DIR}/data/torrents/tv"
 mkdir -p "${BASE_DIR}/data/media/movies"
 mkdir -p "${BASE_DIR}/data/media/tv"
 
-# Initialize Home Assistant configuration.yaml if missing
+# Initialize Home Assistant configuration if missing
+mkdir -p "${BASE_DIR}/homeassistant/config/.storage"
 if [ ! -f "${BASE_DIR}/homeassistant/config/configuration.yaml" ]; then
     echo "Creating initial configuration.yaml for Home Assistant..."
     cp "${BASE_DIR}/homeassistant/configuration.yaml.example" "${BASE_DIR}/homeassistant/config/configuration.yaml"
+fi
+if [ ! -f "${BASE_DIR}/homeassistant/config/.storage/http" ]; then
+    echo "Pre-seeding Home Assistant reverse proxy storage config..."
+    cp "${BASE_DIR}/homeassistant/storage-http.json.example" "${BASE_DIR}/homeassistant/config/.storage/http"
 fi
 
 # Initialize Gluetun env file if missing
@@ -49,6 +55,12 @@ mkdir -p "${QUADLET_DIR}"
 echo "[3/4] Linking Quadlet definitions..."
 for f in "${BASE_DIR}"/systemd/*; do
     fname=$(basename "$f")
+    # If Pi-hole is installed as a system Quadlet for DHCP, skip user link
+    if [ "$fname" = "pihole.container" ] && [ -f "/etc/containers/systemd/pihole.container" ]; then
+        echo "  Skipping pihole.container (managed as system Quadlet in /etc/containers/systemd)"
+        rm -f "${QUADLET_DIR}/${fname}"
+        continue
+    fi
     target="${QUADLET_DIR}/${fname}"
     if [ -L "$target" ] || [ -f "$target" ]; then
         rm -f "$target"
@@ -64,12 +76,12 @@ systemctl --user daemon-reload
 echo ""
 echo "=== Quadlets successfully installed! ==="
 echo "The following systemd services are now generated:"
-echo "  - Core: pihole.service, caddy.service, homeassistant.service"
+echo "  - Core: pihole.service, caddy.service, homeassistant.service, homepage.service"
 echo "  - Network: proxy-network.service"
 echo "  - Arr & VPN: gluetun.service, qbittorrent.service, prowlarr.service, radarr.service, sonarr.service, bazarr.service"
 echo ""
-echo "To start core services:"
-echo "  systemctl --user start proxy-network.service caddy pihole homeassistant"
+echo "To start core services & dashboard:"
+echo "  systemctl --user start proxy-network.service caddy homepage pihole homeassistant"
 echo ""
 echo "To start the arr stack:"
 echo "  systemctl --user start gluetun qbittorrent prowlarr radarr sonarr bazarr"

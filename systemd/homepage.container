@@ -1,0 +1,25 @@
+[Unit]
+Description=Homepage Dashboard
+After=network-online.target proxy-network.service
+Requires=proxy-network.service
+
+[Container]
+Image=ghcr.io/gethomepage/homepage:latest
+ContainerName=homepage
+Network=proxy.network
+
+Environment=PUID=1000
+Environment=PGID=1000
+Environment=TZ=America/Denver
+Environment=HOMEPAGE_ALLOWED_HOSTS=*
+
+# Configuration directory
+Volume=%h/SelfHostPodman/homepage/config:/app/config:Z
+
+# Optional direct localhost fallback access
+PublishPort=127.0.0.1:3000:3000/tcp
+
+AutoUpdate=registry
+
+[Install]
+WantedBy=default.target

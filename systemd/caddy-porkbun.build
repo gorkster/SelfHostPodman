@@ -1,0 +1,4 @@
+[Build]
+ImageTag=localhost/caddy-porkbun:latest
+File=%h/SelfHostPodman/caddy/Containerfile
+SetWorkingDirectory=file

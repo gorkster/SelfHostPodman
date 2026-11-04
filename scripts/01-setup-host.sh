@@ -34,13 +34,17 @@ sudo firewall-cmd --permanent --add-service=https    # Port 443 tcp/udp
 sudo firewall-cmd --permanent --add-port=8123/tcp
 sudo firewall-cmd --reload
 
-# 4. Check systemd-resolved conflict on port 53
-echo "[4/4] Checking systemd-resolved port 53 status..."
-if ss -tulpn | grep -q '127.0.0.53:53'; then
-    echo "NOTICE: systemd-resolved is active on 127.0.0.53:53."
-    echo "If Pi-hole is bound to 0.0.0.0:53, it may conflict on Fedora."
-    echo "To disable the stub listener, set 'DNSStubListener=no' in /etc/systemd/resolved.conf"
-    echo "and restart systemd-resolved: sudo systemctl restart systemd-resolved"
+# 4. Check and configure systemd-resolved to free port 53 for Pi-hole
+echo "[4/4] Freeing port 53 from systemd-resolved stub listener..."
+if ss -tulpn | grep -qE '127.0.0.5[34]:53'; then
+    echo "Disabling systemd-resolved DNSStubListener..."
+    sudo mkdir -p /etc/systemd/resolved.conf.d
+    echo -e "[Resolve]\nDNSStubListener=no" | sudo tee /etc/systemd/resolved.conf.d/disable-stub.conf > /dev/null
+    sudo ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
+    sudo systemctl restart systemd-resolved
+    echo "Port 53 successfully freed for Pi-hole!"
+else
+    echo "Port 53 is already free."
 fi
 
 echo "=== Host configuration complete! ==="
