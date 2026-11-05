@@ -47,6 +47,12 @@ if [ ! -f "${BASE_DIR}/gluetun/gluetun.env" ]; then
     echo "NOTE: Edit ${BASE_DIR}/gluetun/gluetun.env with your VPN provider credentials!"
 fi
 
+# Initialize Homepage env file if missing
+if [ ! -f "${BASE_DIR}/homepage/homepage.env" ]; then
+    echo "Creating initial homepage.env template..."
+    cp "${BASE_DIR}/homepage/homepage.env.example" "${BASE_DIR}/homepage/homepage.env"
+fi
+
 # 2. Ensure Quadlet directory exists
 echo "[2/4] Ensuring Quadlet directory exists: ${QUADLET_DIR}"
 mkdir -p "${QUADLET_DIR}"

@@ -4,22 +4,22 @@
         href: https://pihole.lab.gorkster.net/admin
         description: DNS Sinkhole & DHCP Server
         ping: host.containers.internal:8080
-        # To enable live statistics widget, add your web password/app key:
+        # To enable live statistics widget, add HOMEPAGE_VAR_PIHOLE_KEY to homepage.env and uncomment:
         # widget:
         #   type: pihole
         #   url: http://host.containers.internal:8080
-        #   key: your_pihole_api_key
+        #   key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"
 
     - Home Assistant:
         icon: home-assistant.png
         href: https://ha.lab.gorkster.net
         description: Smart Home Automation
         ping: host.containers.internal:8123
-        # To enable live entity status widget:
+        # To enable live entity status widget, add HOMEPAGE_VAR_HASS_TOKEN to homepage.env and uncomment:
         # widget:
         #   type: homeassistant
         #   url: http://host.containers.internal:8123
-        #   key: your_long_lived_access_token
+        #   key: "{{HOMEPAGE_VAR_HASS_TOKEN}}"
 
 - Downloads & Automation:
     - qBittorrent:
@@ -27,23 +27,23 @@
         href: https://qbit.lab.gorkster.net
         description: Torrent Client (via Gluetun VPN)
         ping: gluetun:8085
-        # To enable live speed & active download widget:
+        # To enable live speed & active download widget, add credentials to homepage.env and uncomment:
         # widget:
         #   type: qbittorrent
         #   url: http://gluetun:8085
-        #   username: admin
-        #   password: your_password
+        #   username: "{{HOMEPAGE_VAR_QBIT_USER}}"
+        #   password: "{{HOMEPAGE_VAR_QBIT_PASSWORD}}"
 
     - Prowlarr:
         icon: prowlarr.png
         href: https://prowlarr.lab.gorkster.net
         description: Torrent & Usenet Indexer Manager
         ping: prowlarr:9696
-        # To enable live indexer status widget:
+        # To enable live indexer status widget, add HOMEPAGE_VAR_PROWLARR_KEY to homepage.env and uncomment:
         # widget:
         #   type: prowlarr
         #   url: http://prowlarr:9696
-        #   key: your_prowlarr_api_key
+        #   key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
 
 - Media Management:
     - Radarr:
@@ -51,22 +51,22 @@
         href: https://radarr.lab.gorkster.net
         description: Movie Collection Manager
         ping: radarr:7878
-        # To enable upcoming releases widget:
+        # To enable upcoming releases widget, add HOMEPAGE_VAR_RADARR_KEY to homepage.env and uncomment:
         # widget:
         #   type: radarr
         #   url: http://radarr:7878
-        #   key: your_radarr_api_key
+        #   key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
 
     - Sonarr:
         icon: sonarr.png
         href: https://sonarr.lab.gorkster.net
         description: TV Series Manager
         ping: sonarr:8989
-        # To enable upcoming episodes widget:
+        # To enable upcoming episodes widget, add HOMEPAGE_VAR_SONARR_KEY to homepage.env and uncomment:
         # widget:
         #   type: sonarr
         #   url: http://sonarr:8989
-        #   key: your_sonarr_api_key
+        #   key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
 
     - Bazarr:
         icon: bazarr.png

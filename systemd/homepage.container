@@ -13,6 +13,9 @@ Environment=PGID=1000
 Environment=TZ=America/Denver
 Environment=HOMEPAGE_ALLOWED_HOSTS=*
 
+# Load Widget API keys from homepage.env
+EnvironmentFile=%h/SelfHostPodman/homepage/homepage.env
+
 # Configuration directory
 Volume=%h/SelfHostPodman/homepage/config:/app/config:Z
 
