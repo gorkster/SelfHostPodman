@@ -10,8 +10,9 @@ ContainerName=qbittorrent
 # Route all network traffic strictly through Gluetun VPN tunnel
 Network=container:gluetun
 
-Environment=PUID=1000
-Environment=PGID=1000
+# In rootless Podman, UID 0 maps directly to host user (agortmaker)
+Environment=PUID=0
+Environment=PGID=0
 Environment=TZ=America/Denver
 Environment=WEBUI_PORT=8085
 

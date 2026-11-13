@@ -8,6 +8,9 @@ Image=lscr.io/linuxserver/bazarr:latest
 ContainerName=bazarr
 Network=proxy.network
 
+# Map container user (UID 1000) directly to host user (agortmaker)
+UserNS=keep-id:uid=1000,gid=1000
+
 Environment=PUID=1000
 Environment=PGID=1000
 Environment=TZ=America/Denver
@@ -16,7 +19,7 @@ Environment=TZ=America/Denver
 PublishPort=127.0.0.1:6767:6767/tcp
 
 # Persistent application state
-Volume=%h/SelfHostPodman/bazarr/config:/config:Z
+Volume=%h/SelfHostPodman/bazarr/config:/config:U,Z
 
 # Storage share for subtitles & media
 Volume=%h/SelfHostPodman/data:/data:z

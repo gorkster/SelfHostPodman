@@ -65,3 +65,8 @@ sonarr.lab.gorkster.net {
 bazarr.lab.gorkster.net {
     reverse_proxy bazarr:6767
 }
+
+# Seerr (Media Discovery & Request Management)
+seer.lab.gorkster.net, seerr.lab.gorkster.net {
+    reverse_proxy seerr:5055
+}

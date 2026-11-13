@@ -19,9 +19,11 @@ prowlarr/config/
 radarr/config/
 sonarr/config/
 bazarr/config/
+seerr/config/
 data/
 backups/
 
 # System / OS artifacts
 .DS_Store
 Thumbs.db
+.idea/

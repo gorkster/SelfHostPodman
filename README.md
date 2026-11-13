@@ -7,7 +7,7 @@ A rootless, systemd-managed infrastructure using **Podman Quadlets** for:
 - **Homepage**: Unified, modern application portal and live monitoring dashboard
 - **Gluetun**: High-performance VPN client with built-in killswitch
 - **qBittorrent**: Torrent download client strictly routed through Gluetun VPN
-- **Arr Stack**: **Prowlarr**, **Radarr**, **Sonarr**, and **Bazarr**
+- **Arr Stack & Discovery**: **Prowlarr**, **Radarr**, **Sonarr**, **Bazarr**, and **Seerr**
 
 ---
 
@@ -125,6 +125,7 @@ If you mounted your NAS to `/mnt/nas/data`, you can either:
 | **Radarr** | `https://radarr.lab.gorkster.net` | `radarr:7878` |
 | **Sonarr** | `https://sonarr.lab.gorkster.net` | `sonarr:8989` |
 | **Bazarr** | `https://bazarr.lab.gorkster.net` | `bazarr:6767` |
+| **Seerr** | `https://seer.lab.gorkster.net` | `seerr:5055` |
 
 ### Inter-Service Communication within `proxy.network`
 When linking services together in their respective web UIs:
@@ -135,6 +136,8 @@ When linking services together in their respective web UIs:
   * Host: `prowlarr`
   * Port: `9696`
 * **Add Radarr / Sonarr to Bazarr**:
+  * Host: `radarr` (Port `7878`) / `sonarr` (Port `8989`)
+* **Add Radarr / Sonarr to Seerr**:
   * Host: `radarr` (Port `7878`) / `sonarr` (Port `8989`)
 
 ---
@@ -172,7 +175,7 @@ sudo systemctl enable --now pihole.service
 systemctl --user start proxy-network.service caddy.service homepage.service homeassistant.service
 
 # Start VPN and Arr stack
-systemctl --user start gluetun.service qbittorrent.service prowlarr.service radarr.service sonarr.service bazarr.service
+systemctl --user start gluetun.service qbittorrent.service prowlarr.service radarr.service sonarr.service bazarr.service seerr.service
 ```
 
 ### Step 5: Check Status & Logs

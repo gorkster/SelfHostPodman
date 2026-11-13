@@ -8,6 +8,9 @@ Image=lscr.io/linuxserver/prowlarr:latest
 ContainerName=prowlarr
 Network=proxy.network
 
+# Map container user (UID 1000) directly to host user (agortmaker)
+UserNS=keep-id:uid=1000,gid=1000
+
 Environment=PUID=1000
 Environment=PGID=1000
 Environment=TZ=America/Denver
@@ -15,7 +18,7 @@ Environment=TZ=America/Denver
 # Optional direct localhost fallback access
 PublishPort=127.0.0.1:9696:9696/tcp
 
-Volume=%h/SelfHostPodman/prowlarr/config:/config:Z
+Volume=%h/SelfHostPodman/prowlarr/config:/config:U,Z
 
 AutoUpdate=registry
 

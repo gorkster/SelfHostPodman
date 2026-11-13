@@ -3,23 +3,24 @@
         icon: pi-hole.png
         href: https://pihole.lab.gorkster.net/admin
         description: DNS Sinkhole & DHCP Server
-        ping: host.containers.internal:8080
+        ping: https://pihole.lab.gorkster.net/admin
         # To enable live statistics widget, add HOMEPAGE_VAR_PIHOLE_KEY to homepage.env and uncomment:
-        # widget:
-        #   type: pihole
-        #   url: http://host.containers.internal:8080
-        #   key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"
+        widget:
+          type: pihole
+          version: 6
+          url: http://host.containers.internal:8080
+          key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"
 
     - Home Assistant:
         icon: home-assistant.png
         href: https://ha.lab.gorkster.net
         description: Smart Home Automation
-        ping: host.containers.internal:8123
+        ping: https://ha.lab.gorkster.net
         # To enable live entity status widget, add HOMEPAGE_VAR_HASS_TOKEN to homepage.env and uncomment:
-        # widget:
-        #   type: homeassistant
-        #   url: http://host.containers.internal:8123
-        #   key: "{{HOMEPAGE_VAR_HASS_TOKEN}}"
+        widget:
+          type: homeassistant
+          url: http://host.containers.internal:8123
+          key: "{{HOMEPAGE_VAR_HASS_TOKEN}}"
 
 - Downloads & Automation:
     - qBittorrent:
@@ -38,7 +39,7 @@
         icon: prowlarr.png
         href: https://prowlarr.lab.gorkster.net
         description: Torrent & Usenet Indexer Manager
-        ping: prowlarr:9696
+        ping: https://prowlarr.lab.gorkster.net
         # To enable live indexer status widget, add HOMEPAGE_VAR_PROWLARR_KEY to homepage.env and uncomment:
         # widget:
         #   type: prowlarr
@@ -50,7 +51,7 @@
         icon: radarr.png
         href: https://radarr.lab.gorkster.net
         description: Movie Collection Manager
-        ping: radarr:7878
+        ping: https://radarr.lab.gorkster.net
         # To enable upcoming releases widget, add HOMEPAGE_VAR_RADARR_KEY to homepage.env and uncomment:
         # widget:
         #   type: radarr
@@ -61,7 +62,7 @@
         icon: sonarr.png
         href: https://sonarr.lab.gorkster.net
         description: TV Series Manager
-        ping: sonarr:8989
+        ping: https://sonarr.lab.gorkster.net
         # To enable upcoming episodes widget, add HOMEPAGE_VAR_SONARR_KEY to homepage.env and uncomment:
         # widget:
         #   type: sonarr
@@ -72,4 +73,15 @@
         icon: bazarr.png
         href: https://bazarr.lab.gorkster.net
         description: Subtitle Manager
-        ping: bazarr:6767
+        ping: https://bazarr.lab.gorkster.net
+
+    - Seerr:
+        icon: seerr.png
+        href: https://seer.lab.gorkster.net
+        description: Request Management & Media Discovery
+        ping: https://seer.lab.gorkster.net
+        # To enable live requests widget, add HOMEPAGE_VAR_SEERR_KEY to homepage.env and uncomment:
+        # widget:
+        #   type: seerr
+        #   url: http://seerr:5055
+        #   key: "{{HOMEPAGE_VAR_SEERR_KEY}}"

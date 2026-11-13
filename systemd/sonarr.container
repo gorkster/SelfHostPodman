@@ -8,6 +8,9 @@ Image=lscr.io/linuxserver/sonarr:latest
 ContainerName=sonarr
 Network=proxy.network
 
+# Map container user (UID 1000) directly to host user (agortmaker)
+UserNS=keep-id:uid=1000,gid=1000
+
 Environment=PUID=1000
 Environment=PGID=1000
 Environment=TZ=America/Denver
@@ -16,7 +19,7 @@ Environment=TZ=America/Denver
 PublishPort=127.0.0.1:8989:8989/tcp
 
 # Persistent application state
-Volume=%h/SelfHostPodman/sonarr/config:/config:Z
+Volume=%h/SelfHostPodman/sonarr/config:/config:U,Z
 
 # Storage share for media and downloads
 Volume=%h/SelfHostPodman/data:/data:z

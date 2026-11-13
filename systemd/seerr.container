@@ -1,0 +1,27 @@
+[Unit]
+Description=Seerr Media Discovery & Request Management
+After=network-online.target proxy-network.service
+Requires=proxy-network.service
+
+[Container]
+Image=ghcr.io/seerr-team/seerr:latest
+ContainerName=seerr
+Network=proxy.network
+RunInit=true
+
+# Seerr runs internally as the 'node' user (UID 1000, GID 1000).
+# Map container UID 1000 directly to your host user (agortmaker):
+UserNS=keep-id:uid=1000,gid=1000
+
+Environment=TZ=America/Denver
+
+# Direct localhost fallback access
+PublishPort=127.0.0.1:5055:5055/tcp
+
+# Persistent application state (:U chowns volume to container user, :Z sets SELinux label)
+Volume=%h/SelfHostPodman/seerr/config:/app/config:U,Z
+
+AutoUpdate=registry
+
+[Install]
+WantedBy=default.target
