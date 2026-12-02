@@ -24,6 +24,12 @@ mkdir -p "${BASE_DIR}/sonarr/config"
 mkdir -p "${BASE_DIR}/bazarr/config"
 mkdir -p "${BASE_DIR}/seerr/config"
 
+# Garmin Grafana stack persistent directories
+mkdir -p "${BASE_DIR}/garmin/influxdb"
+mkdir -p "${BASE_DIR}/garmin/grafana"
+mkdir -p "${BASE_DIR}/garmin/tokens"
+mkdir -p "${BASE_DIR}/garmin/fit_filestore"
+
 # Media data directory structure (TRaSH Guides hardlink compliant)
 mkdir -p "${BASE_DIR}/data/torrents/movies"
 mkdir -p "${BASE_DIR}/data/torrents/tv"
@@ -53,6 +59,16 @@ fi
 if [ ! -f "${BASE_DIR}/homepage/homepage.env" ]; then
     echo "Creating initial homepage.env template..."
     cp "${BASE_DIR}/homepage/homepage.env.example" "${BASE_DIR}/homepage/homepage.env"
+fi
+
+# Initialize Garmin Grafana env files if missing
+if [ ! -f "${BASE_DIR}/garmin/garmin.env" ]; then
+    echo "Creating initial garmin.env template..."
+    cp "${BASE_DIR}/garmin/garmin.env.example" "${BASE_DIR}/garmin/garmin.env"
+fi
+if [ ! -f "${BASE_DIR}/garmin/grafana.env" ]; then
+    echo "Creating initial grafana.env template..."
+    cp "${BASE_DIR}/garmin/grafana.env.example" "${BASE_DIR}/garmin/grafana.env"
 fi
 
 # 2. Ensure Quadlet directory exists
@@ -87,6 +103,7 @@ echo "The following systemd services are now generated:"
 echo "  - Core: pihole.service, caddy.service, homeassistant.service, homepage.service"
 echo "  - Network: proxy-network.service"
 echo "  - Arr & VPN: gluetun.service, qbittorrent.service, prowlarr.service, radarr.service, sonarr.service, bazarr.service, seerr.service"
+echo "  - Garmin Grafana: influxdb.service, garmin-fetch-data.service, grafana.service"
 echo ""
 echo "To start core services & dashboard:"
 echo "  systemctl --user start proxy-network.service caddy homepage pihole homeassistant"
@@ -94,5 +111,8 @@ echo ""
 echo "To start the arr stack:"
 echo "  systemctl --user start gluetun qbittorrent prowlarr radarr sonarr bazarr seerr"
 echo ""
+echo "To start the Garmin Grafana stack:"
+echo "  systemctl --user start influxdb garmin-fetch-data grafana"
+echo ""
 echo "To check status:"
-echo "  systemctl --user status gluetun qbittorrent radarr sonarr prowlarr bazarr seerr"
+echo "  systemctl --user status gluetun qbittorrent radarr sonarr prowlarr bazarr seerr influxdb garmin-fetch-data grafana"

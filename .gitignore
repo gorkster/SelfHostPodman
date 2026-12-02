@@ -20,6 +20,10 @@ radarr/config/
 sonarr/config/
 bazarr/config/
 seerr/config/
+garmin/influxdb/
+garmin/grafana/
+garmin/tokens/
+garmin/fit_filestore/
 data/
 backups/
 

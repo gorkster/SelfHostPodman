@@ -1,0 +1,35 @@
+[Unit]
+Description=InfluxDB 1.11 Time-Series Database (Garmin Stats)
+After=network-online.target proxy-network.service
+Requires=proxy-network.service
+
+[Container]
+Image=docker.io/library/influxdb:1.11
+ContainerName=influxdb
+HostName=influxdb
+Network=proxy.network
+
+# InfluxDB 1.11 runs internally as user 'influxdb' (UID 1500, GID 1500).
+# Map container UID/GID 1500 directly to host user (agortmaker):
+UserNS=keep-id:uid=1500,gid=1500
+
+Environment=TZ=America/Denver
+Environment=INFLUXDB_DB=GarminStats
+Environment=INFLUXDB_USER=influxdb_user
+Environment=INFLUXDB_USER_PASSWORD=influxdb_secret_password
+Environment=INFLUXDB_DATA_INDEX_VERSION=tsi1
+
+# Localhost fallback & Home Assistant host-network access
+PublishPort=127.0.0.1:8086:8086/tcp
+
+# Persistent database storage
+Volume=%h/SelfHostPodman/garmin/influxdb:/var/lib/influxdb:U,Z
+
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

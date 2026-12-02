@@ -1,0 +1,44 @@
+[Unit]
+Description=Grafana Visualization Dashboard (Garmin Stats)
+After=network-online.target proxy-network.service influxdb.service
+Requires=proxy-network.service influxdb.service
+
+[Container]
+Image=docker.io/grafana/grafana:latest
+ContainerName=grafana
+HostName=grafana
+Network=proxy.network
+
+# Grafana runs internally as UID 472.
+# Map container UID/GID 472 directly to host user (agortmaker):
+UserNS=keep-id:uid=472,gid=472
+
+Environment=TZ=America/Denver
+Environment=GF_PLUGINS_PREINSTALL=marcusolsson-hourly-heatmap-panel
+Environment="GF_DATE_FORMATS_FULL_DATE=MMM Do, YYYY - hh:mm:ss a"
+Environment="GF_DATE_FORMATS_INTERVAL_SECOND=hh:mm:ss a"
+Environment="GF_DATE_FORMATS_INTERVAL_MINUTE=hh:mm a"
+Environment="GF_DATE_FORMATS_INTERVAL_HOUR=MMM DD hh:mm a"
+Environment="GF_DATE_FORMATS_INTERVAL_DAY=MMM DD"
+Environment=GF_DATE_FORMATS_INTERVAL_MONTH=YYYY-MM
+Environment=GF_DATE_FORMATS_INTERVAL_YEAR=YYYY
+EnvironmentFile=%h/SelfHostPodman/garmin/grafana.env
+
+# Localhost fallback (port 3001 on host since homepage uses 127.0.0.1:3000)
+PublishPort=127.0.0.1:3001:3000/tcp
+
+# Persistent Grafana state & plugins
+Volume=%h/SelfHostPodman/garmin/grafana:/var/lib/grafana:U,Z
+
+# Self-provisioning InfluxDB datasource and Garmin dashboards
+Volume=%h/SelfHostPodman/garmin/provisioning/datasources:/etc/grafana/provisioning/datasources:ro,Z
+Volume=%h/SelfHostPodman/garmin/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro,Z
+
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

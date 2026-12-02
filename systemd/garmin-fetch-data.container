@@ -1,0 +1,31 @@
+[Unit]
+Description=Garmin Connect Data Fetcher
+After=network-online.target proxy-network.service influxdb.service
+Requires=proxy-network.service influxdb.service
+
+[Container]
+Image=docker.io/thisisarpanghosh/garmin-fetch-data:latest
+ContainerName=garmin-fetch-data
+Network=proxy.network
+
+# garmin-fetch-data runs internally as 'appuser' (UID 1000, GID 1000).
+# Map container UID/GID 1000 directly to host user (agortmaker):
+UserNS=keep-id:uid=1000,gid=1000
+
+Environment=TZ=America/Denver
+EnvironmentFile=%h/SelfHostPodman/garmin/garmin.env
+
+# Persistent Garmin Connect OAuth session tokens
+Volume=%h/SelfHostPodman/garmin/tokens:/home/appuser/.garminconnect:U,Z
+
+# Optional persistent FIT file storage (used when KEEP_FIT_FILES=True)
+Volume=%h/SelfHostPodman/garmin/fit_filestore:/home/appuser/fit_filestore:U,Z
+
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=default.target

@@ -70,3 +70,8 @@ bazarr.lab.gorkster.net {
 seer.lab.gorkster.net, seerr.lab.gorkster.net {
     reverse_proxy seerr:5055
 }
+
+# Garmin Grafana (Health & Activity Analytics)
+garmin.lab.gorkster.net {
+    reverse_proxy grafana:3000
+}

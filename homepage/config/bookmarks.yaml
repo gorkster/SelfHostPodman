@@ -8,3 +8,9 @@
     - Podman Docs:
         - icon: podman.png
           href: https://docs.podman.io/
+    - Rutabega Cockpit:
+        - icon: cockpit.png
+          href: https://home.lab.gorkster.net:9090/
+    - Turnip Cockpit:
+        - icon: cockpit.png
+          href: https://home.cube.gorkster.net:9090/
